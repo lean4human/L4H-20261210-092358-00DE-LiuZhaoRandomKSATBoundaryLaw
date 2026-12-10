@@ -24,6 +24,30 @@
           "value": "这一极限律给出了不可满足与唯一可满足的精确渐近概率，适用于任意有限的 $a,\\lambda>0$，包括 $\\lambda\\ge1$。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement permits zero clause slots at an index and includes the unsatisfiability mass x = 0. The limiting rates arise in the positive finite boundary regime.",
+        "correspondence": {
+          "conclusion": "For every fixed natural count, the unconditional mass converges to the mass of the sum of independent powers-of-two marks with an independent Poisson number of summands.",
+          "correspondence": "Uniform function-space counting gives the original clause law. The two scaling limits use the same p, and the limitMass formula conditions on the jump count and multiplies the independent mark masses.",
+          "definitions": "Section 2.1 defines the fixed-slot law. The Lean target uses finite supports, their falsifying bit patterns, uniform formula counts, and explicit masses for the proposed compound Poisson limit.",
+          "hypotheses": "Arbitrary strictly increasing natural variable counts, integer widths between two and N, nonnegative slot counts, and convergence of a_N and the mean to positive finite limits match the original regime.",
+          "reviewer": "site-review-EC3JGeod4V9QkxnTVkPLCMZLuq1wFrGjXZNZA5_5W0M",
+          "scope": "The target determines the unconditioned solution-count law asked for in §6.2. The geometry of maximal components, their joint counts, and finite-size rates are separate questions.",
+          "source_statement": "Liu and Zhao v1, p. 14 §6.2 opening sentence asks for the law of X at a positive finite boundary. The fixed dossier identifies the candidate law at lines 18–30 and derives it at lines 247–257."
+        },
+        "dependencies": "The target imports Mathlib and uses its finite counting, real exponential, factorial, and filter limit definitions. The source correspondence uses §2.1 and §6.2 together with the fixed dossier’s compound Poisson representation.",
+        "domains": "The sample spaces for variables, assignments, slots, and solution counts are finite or natural-valued as appropriate. The two limiting parameters and the mass values are real.",
+        "evidence": {
+          "audit_sha256": "fc8c9ade151ed99ef1416b85c444a1cfad5c79728793f5b6616c3cc0f0cca86e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b008af30922479c3ac1082ba0f0b7043931a3bda4cfd7f23c1ac590a64994e1a"
+        },
+        "nonvacuity": "For every a, λ > 0, the eventual sequence N = floor(a 2^k) with increasing widths k and the rounded logarithmic slot count of §2.1 gives the required limits, as recorded at dossier line 32.",
+        "preparer": "site-publication-5078b7d3ed672ea312138a72d722e7b220450d2e",
+        "reviewer": "site-review-EC3JGeod4V9QkxnTVkPLCMZLuq1wFrGjXZNZA5_5W0M",
+        "source_sha256": "835ca23c8427efabc97635a0fe26aa081319af714c5a274415afbc774dba3f47",
+        "target_digest": "f982cc0f98bb5183d316ea21534e151acb6a3184e404c3a427ac2c82addb434f"
+      },
       "source": {
         "authors": [
           "Jun Liu",
@@ -35,7 +59,7 @@
         "revision": "5078b7d3ed672ea312138a72d722e7b220450d2e",
         "sha256": "835ca23c8427efabc97635a0fe26aa081319af714c5a274415afbc774dba3f47"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f982cc0f98bb5183d316ea21534e151acb6a3184e404c3a427ac2c82addb434f"
     }
   }
