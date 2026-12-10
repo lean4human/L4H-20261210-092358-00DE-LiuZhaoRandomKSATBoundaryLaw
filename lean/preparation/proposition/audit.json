@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The width bound forces N j to be at least two. K j = N j and M j = 0 are allowed pointwise.",
+      "clause": "sequence-and-width",
+      "conclusion": "The target applies along every admissible increasing sequence, including subsequences selected to accommodate integer widths and slot counts.",
+      "definitions": "N j counts variables, K j gives clause width, and M j counts labeled clause slots. The natural codomain implements integrality and the nonnegative slot bound.",
+      "dependencies": "StrictMono and the natural-number order encode the indexing and size restrictions in the frozen target.",
+      "hypotheses": "StrictMono N implements the increasing-sequence convention following equation (2) in §2.1. The pointwise width bounds match the first sentence of that section.",
+      "nonvacuity": "For a > 0 one can use widths k increasing by one and N = floor(a 2^k) in the eventual strictly increasing tail, then index that tail by the natural numbers.",
+      "quantifiers": "The three sequences are arbitrary natural-valued functions. StrictMono constrains N, and the width inequalities apply at every natural index j.",
+      "scope_and_credit": "Liu and Zhao specify the ensemble and increasing-sequence convention in §2.1, printed and PDF page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k = n there is a single support and all sign patterns remain possible. When m = 0 the function type has one element.",
+      "clause": "clause-ensemble",
+      "conclusion": "Uniform sampling over the function type in countMass gives independent uniform coordinate choices for all labeled slots, with each repeated-clause tuple included.",
+      "definitions": "A support is a k-element Finset, and each literal sign pattern is represented bijectively by the restriction of the unique falsifying assignment on that support.",
+      "dependencies": "Clause and Formula use a finite dependent pair and a finite function type. The product-law interpretation comes from uniform counting in countMass.",
+      "hypotheses": "The allowed domain 2 ≤ k ≤ n gives at least one support. Each support has exactly 2^k patterns, so uniform clause sampling induces the stated uniform support and sign laws.",
+      "nonvacuity": "For every admissible k and n, choose a support and any of its Boolean patterns. Repeating that clause gives a formula for any positive slot count.",
+      "quantifiers": "Each slot accepts any width-k support and any Boolean pattern on that support. A formula chooses one such clause at each element of Fin m.",
+      "scope_and_credit": "The independent fixed-slot sampling with distinct variables inside a slot and permitted repeats across slots is the model of Liu and Zhao §2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The solution count is between zero and 2^n. An empty formula satisfies all 2^n assignments, and its formula space has cardinality one.",
+      "clause": "solution-count",
+      "conclusion": "The numerator of countMass counts exactly the formulas with solutionCount equal to the supplied natural x, giving the required unconditioned P(X_j = x).",
+      "definitions": "A clause is satisfied when some support bit differs from its falsifying pattern. The filtered cardinal is the solution count, and its unconditional mass is a ratio of cardinalities.",
+      "dependencies": "The target uses Finset.univ, filtering, and Fintype.card with the definitions of Formula and satisfies.",
+      "hypotheses": "The distribution uses the uniform ensemble of the preceding definition. Under the width restriction its denominator, the number of distinct labeled formulas, is positive.",
+      "nonvacuity": "There is a finite assignment space of size 2^n and a nonempty formula space for every admissible width and slot count, so the probability ratio is defined there.",
+      "quantifiers": "The finite count ranges over every Boolean assignment on Fin n. An assignment must satisfy the clause in every slot, and countMass then ranges over every formula.",
+      "scope_and_credit": "The assignment count is Liu and Zhao’s X from §2.1. Their separately defined planted law comes from conditioning and is outside this countMass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For K_j at least two the failure probability is positive and below one. When M_j is zero, the survival factor is one and λ_j equals 2^(N_j).",
+      "clause": "critical-normalization",
+      "conclusion": "The two functions inside Tendsto are exactly a_j and λ_j. The expectation equality is the interpretation of the explicit normalizing expression in this ensemble.",
+      "definitions": "failureProb is the reciprocal of 2^K. For any fixed assignment and support exactly one of the 2^K sign patterns falsifies the clause.",
+      "dependencies": "The computations use natural powers of real numbers and the target’s failureProb. The mean formula follows mathematically by linearity of expectation.",
+      "hypotheses": "The sign patterns and independent slots give fixed-assignment survival probability (1 − p_j)^(M_j). Summing the survival indicators over 2^(N_j) assignments gives the displayed expectation.",
+      "nonvacuity": "These quantities are finite real numbers at each j and λ_j is positive for every allowed formula size. Admissible sequences with positive finite limits are given in the dossier at line 32.",
+      "quantifiers": "The normalization is evaluated for every j using the width, variable count, and number of slots at that index.",
+      "scope_and_credit": "Liu and Zhao §2.1 equation (1) define the parameters, and the clause law gives the equality with the mean used in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypotheses exclude the zero and divergent boundary scales treated in the paper’s other regimes. The value λ = 1 is within the stated positive domain.",
+      "clause": "positive-finite-limits",
+      "conclusion": "The mass convergence conclusion is asserted under both positive finite limits, including every positive λ without an upper restriction.",
+      "definitions": "The two real target constants are the boundary scale a and the limiting expected solution count lam. Their types give finiteness and the two inequalities give positivity.",
+      "dependencies": "The limits use Filter.Tendsto atTop and real neighborhood filters. Each prelimit sequence uses the same failure probability.",
+      "hypotheses": "The consecutive implications require both Tendsto statements. The hypotheses match §2.1 equation (2) and the additional positive finite boundary regime of §6.2.",
+      "nonvacuity": "For every positive a and λ the dossier line 32 gives eventual widths k and N = floor(a 2^k). Rounding the logarithmic slot count changes the desired mean by a factor tending to one.",
+      "quantifiers": "For every admissible triple of sequences and every real pair a and lam, the statement assumes convergence to that pair at the natural index filter atTop.",
+      "scope_and_credit": "The mean scaling is from Liu and Zhao §2.1, and their §6.2 specifies the positive finite boundary. The dossier records the admissible-sequence example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every jump 2^d is at least one and at least d. Therefore to hit x one needs l ≤ x and each mark ≤ x, so the finite ranges include every contributing case.",
+      "clause": "compound-poisson-law",
+      "conclusion": "The weighted sum selects vectors whose powers-of-two sum is exactly x. Thus limitMass computes the unconditional compound Poisson mass P(Y = x).",
+      "definitions": "poissonMass is exp(−rate) times rate to the given integer power divided by the factorial. The outer rate is λ exp(−a/2), and each mark rate is a/2.",
+      "dependencies": "The target uses the real exponential, natural factorial, and finite sums and products. No measure-valued variable is required to express the mass.",
+      "hypotheses": "Positive a and λ give positive Poisson rates. The product of mark masses expresses independent Poisson marks whose law is also independent of L.",
+      "nonvacuity": "A Poisson count is finite almost surely and its independent natural marks define a natural-valued sum. The zero-jump event alone has positive probability.",
+      "quantifiers": "For each fixed x the sum considers each possible l up to x and all mark vectors on Fin l with coordinates in Fin (x + 1).",
+      "scope_and_credit": "Liu and Zhao ask for the law in §6.2. TrureTuring states this compound Poisson representation at line 30 and obtains it at lines 247–257 of the fixed dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 0 the only l in range(x + 1) is zero. Any nonempty collection of positive jumps would have positive total.",
+      "clause": "empty-sum",
+      "conclusion": "The empty vector contributes precisely the outer Poisson zero mass when x = 0. Its contribution vanishes for positive x.",
+      "definitions": "For the empty mark vector the sum of jumps is zero and the product of mark masses is one by the usual finite sum and product conventions.",
+      "dependencies": "The empty case uses the finite function space on Fin 0 and the standard empty Finset sum and product identities.",
+      "hypotheses": "Positivity of the rate makes its Poisson mass at l = 0 exp(−λ exp(−a/2)). The equality test for the empty mark vector uses a natural sum.",
+      "nonvacuity": "The l = 0 summand is present even at x = 0 and has strictly positive weight under the hypotheses.",
+      "quantifiers": "The finite outer sum includes l = 0 for every x. Fin 0 has one function into Fin (x + 1), representing the empty mark vector.",
+      "scope_and_credit": "The empty sum in the frozen text makes explicit the zero-count mass also recorded in the dossier at lines 283–294.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes zero and one, so both the unsatisfiability and uniqueness masses appear. Quantitative rates are raised separately in §6.2.",
+      "clause": "point-mass-convergence",
+      "conclusion": "The arrow points from the unconditional formula mass to the compound Poisson mass. On natural-valued laws this pointwise convergence to a probability law is equivalent to convergence in distribution.",
+      "definitions": "countMass is the exact prelimit law at that point. limitMass is the corresponding mass of the proper natural-valued compound Poisson law.",
+      "dependencies": "The final Tendsto uses real neighborhoods. Its interpretation as distributional convergence follows from the proper discrete laws given by the two mass functions.",
+      "hypotheses": "Both distribution formulas use the same width and mean assumptions of the preceding clauses. The point x ranges over all natural numbers.",
+      "nonvacuity": "Because the limit masses sum to one, a finite set can carry arbitrarily high limiting probability. Its mass converges by the finitely many pointwise limits, which also control the remaining tail.",
+      "quantifiers": "After the sequence and limit hypotheses, ∀ x : ℕ fixes an arbitrary evaluation point, and Tendsto varies only the sequence index j.",
+      "scope_and_credit": "The full unconditioned count law is the opening question of §6.2. The dossier yields this marginal as part of a stronger joint total variation result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b008af30922479c3ac1082ba0f0b7043931a3bda4cfd7f23c1ac590a64994e1a",
+  "repository": "lean4human/L4H-20261210-092358-00DE-LiuZhaoRandomKSATBoundaryLaw",
+  "reviewer_operation": "site-review-EC3JGeod4V9QkxnTVkPLCMZLuq1wFrGjXZNZA5_5W0M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s original statement and assumptions specify the admissible sequence, fixed-slot ensemble, unconditioned count, both critical limits, the compound Poisson law including the empty sum, and each natural count’s direction of convergence. The eight audited clauses cover these obligations. The paper supplies the model and asks for the marginal law in §6.2. The fixed TrureTuring dossier supplies the explicit limiting law, while component geometry, joint component counts, and finite-size rates have their own source coordinates.",
+  "source_digest": "835ca23c8427efabc97635a0fe26aa081319af714c5a274415afbc774dba3f47",
+  "target_id": "proposition"
+}

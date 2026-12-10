@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N_j$ be any strictly increasing sequence of natural numbers. For each $j$ take integers $2\\le K_j\\le N_j$ and $M_j\\ge 0$.",
+      "id": "sequence-and-width",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (N K M : ℕ → ℕ) (a lam : ℝ),\n    StrictMono N →\n    (∀ j : ℕ, 2 ≤ K j ∧ K j ≤ N j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Independently in each of $M_j$ labeled slots, choose a uniform $K_j$-element subset of $[N_j]$ and a uniform sign pattern on that subset. Variables are distinct within a clause, and clauses may repeat across slots.",
+      "id": "clause-ensemble",
+      "lean_fragment": "/-- A support together with its unique falsifying bit pattern. -/\nabbrev LiuZhaoBoundary.Clause (n k : ℕ) :=\n  Σ support : {s : Finset (Fin n) // s.card = k}, (↥(support.val) → Bool)\n\n/-- The clauses occupy labeled slots, so repeated clauses are allowed. -/\nabbrev LiuZhaoBoundary.Formula (n k m : ℕ) :=\n  Fin m → LiuZhaoBoundary.Clause n k\n\ndef LiuZhaoBoundary.satisfies {n k : ℕ} (assignment : Fin n → Bool)\n    (clause : LiuZhaoBoundary.Clause n k) : Prop :=\n  ∃ i : ↥(clause.1.val), assignment i.val ≠ clause.2 i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X_j$ be the number of satisfying Boolean assignments of the formula under this law.",
+      "id": "solution-count",
+      "lean_fragment": "noncomputable def LiuZhaoBoundary.solutionCount {n k m : ℕ}\n    (formula : LiuZhaoBoundary.Formula n k m) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun assignment : Fin n → Bool =>\n    ∀ slot : Fin m, LiuZhaoBoundary.satisfies assignment (formula slot))).card\n\n/-- The uniform law on formulas makes each slot an independent uniform clause.\nEach support has the same number of bit patterns. -/\nnoncomputable def LiuZhaoBoundary.countMass (n k m x : ℕ) : ℝ := by\n  classical\n  exact ((Finset.univ.filter (fun formula : LiuZhaoBoundary.Formula n k m =>\n    LiuZhaoBoundary.solutionCount formula = x)).card : ℝ) /\n      (Fintype.card (LiuZhaoBoundary.Formula n k m) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $p_j=2^{-K_j}$, $a_j=N_jp_j$, and $\\lambda_j=2^{N_j}(1-p_j)^{M_j}=\\mathbb E[X_j]$.",
+      "id": "critical-normalization",
+      "lean_fragment": "    Tendsto (fun j : ℕ => (N j : ℝ) * LiuZhaoBoundary.failureProb (K j))\n      atTop (𝓝 a) →\n    Tendsto (fun j : ℕ =>\n      (2 : ℝ) ^ (N j) * (1 - LiuZhaoBoundary.failureProb (K j)) ^ (M j))\n      atTop (𝓝 lam) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $a_j\\to a$ and $\\lambda_j\\to\\lambda$ with $a,\\lambda\\in(0,\\infty)$.",
+      "id": "positive-finite-limits",
+      "lean_fragment": "    0 < a → 0 < lam →\n    Tendsto (fun j : ℕ => (N j : ℝ) * LiuZhaoBoundary.failureProb (K j))\n      atTop (𝓝 a) →\n    Tendsto (fun j : ℕ =>\n      (2 : ℝ) ^ (N j) * (1 - LiuZhaoBoundary.failureProb (K j)) ^ (M j))\n      atTop (𝓝 lam) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the unconditional solution count $X_j$ converges in law to\n$$Y=\\sum_{i=1}^{L}2^{J_i},\\qquad L\\sim\\operatorname{Pois}(\\lambda e^{-a/2}),$$\nwhere the $J_i$ are independent $\\operatorname{Pois}(a/2)$ variables and are independent of $L$.",
+      "id": "compound-poisson-law",
+      "lean_fragment": "noncomputable def LiuZhaoBoundary.poissonMass (rate : ℝ) (j : ℕ) : ℝ :=\n  Real.exp (-rate) * rate ^ j / (Nat.factorial j : ℝ)\n\n/-- A total of x can use at most x summands, and each Poisson mark is at most x. -/\nnoncomputable def LiuZhaoBoundary.limitMass (a lam : ℝ) (x : ℕ) : ℝ :=\n  ∑ l ∈ Finset.range (x + 1),\n    LiuZhaoBoundary.poissonMass (lam * Real.exp (-(a / 2))) l *\n      (∑ marks : Fin l → Fin (x + 1),\n        if (∑ i : Fin l, (2 : ℕ) ^ (marks i).val) = x then\n          ∏ i : Fin l, LiuZhaoBoundary.poissonMass (a / 2) (marks i).val\n        else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and are independent of $L$. The empty sum is zero.",
+      "id": "empty-sum",
+      "lean_fragment": "noncomputable def LiuZhaoBoundary.limitMass (a lam : ℝ) (x : ℕ) : ℝ :=\n  ∑ l ∈ Finset.range (x + 1),\n    LiuZhaoBoundary.poissonMass (lam * Real.exp (-(a / 2))) l *\n      (∑ marks : Fin l → Fin (x + 1),\n        if (∑ i : Fin l, (2 : ℕ) ^ (marks i).val) = x then\n          ∏ i : Fin l, LiuZhaoBoundary.poissonMass (a / 2) (marks i).val\n        else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, prove $\\Pr(X_j=x)\\to\\Pr(Y=x)$ for every $x\\in\\mathbb N$.",
+      "id": "point-mass-convergence",
+      "lean_fragment": "    ∀ x : ℕ,\n      Tendsto (fun j : ℕ => LiuZhaoBoundary.countMass (N j) (K j) (M j) x)\n        atTop (𝓝 (LiuZhaoBoundary.limitMass a lam x))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5078b7d3ed672ea312138a72d722e7b220450d2e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the exact fixed-slot ensemble and a compound Poisson formula for every limiting count mass. In particular it determines the limiting unsatisfiability and unique-satisfiability probabilities.",
+      "credit": "Jun Liu and Chunyan Zhao posed the question in §6.2 and proved the finite-boundary moments and planted local cube in Theorem 2.3. The fixed TrureTuring dossier gives the written solution of the unconditioned law.",
+      "motivation": "At finite logarithmic width, nearby satisfying assignments produce an extra second factorial moment. The paper asks for the unconditioned law in that regime, where its ordinary Poisson criterion fails.",
+      "statement": "Show that the unconditional solution count $X_j$ converges in law to\n$$Y=\\sum_{i=1}^{L}2^{J_i},\\qquad L\\sim\\operatorname{Pois}(\\lambda e^{-a/2}),$$\nwhere the $J_i$ are independent $\\operatorname{Pois}(a/2)$ variables and are independent of $L$. The empty sum is zero. In particular, prove $\\Pr(X_j=x)\\to\\Pr(Y=x)$ for every $x\\in\\mathbb N$.",
+      "title": "Liu–Zhao’s finite-boundary law for the random K-SAT solution count"
+    },
+    "zh": {
+      "contribution": "冻结命题采用精确的独立编号槽位模型，给出每个自然数处的复合泊松极限质量。取零和一即得到不可满足与唯一可满足的极限概率。",
+      "credit": "Jun Liu 与 Chunyan Zhao 在第 6.2 节提出分布问题，并在定理 2.3 给出矩极限及固定解条件下的局部立方体。固定版本的 TrureTuring 档案给出无条件极限律的书面证明。",
+      "motivation": "在有限正边界尺度下，邻近满足赋值使二阶阶乘矩出现额外项。普通泊松极限在这一范围失效，论文因此在第 6.2 节追问无条件解数的完整极限律。",
+      "statement": "证明无条件解数 $X_j$ 依分布收敛到\n$$Y=\\sum_{i=1}^{L}2^{J_i},\\qquad L\\sim\\operatorname{Pois}(\\lambda e^{-a/2}),$$\n其中各 $J_i$ 相互独立，均服从 $\\operatorname{Pois}(a/2)$，并且与 $L$ 独立。空和取零。具体而言，证明对每个 $x\\in\\mathbb N$ 都有 $\\Pr(X_j=x)\\to\\Pr(Y=x)$。",
+      "title": "Liu–Zhao 随机 K-SAT 解数的有限边界极限律"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-092358-00DE-LiuZhaoRandomKSATBoundaryLaw",
+  "review_scope": {
+    "boundary_cases": "The statement permits zero clause slots at an index and includes the unsatisfiability mass x = 0. The limiting rates arise in the positive finite boundary regime.",
+    "correspondence": {
+      "conclusion": "For every fixed natural count, the unconditional mass converges to the mass of the sum of independent powers-of-two marks with an independent Poisson number of summands.",
+      "correspondence": "Uniform function-space counting gives the original clause law. The two scaling limits use the same p, and the limitMass formula conditions on the jump count and multiplies the independent mark masses.",
+      "definitions": "Section 2.1 defines the fixed-slot law. The Lean target uses finite supports, their falsifying bit patterns, uniform formula counts, and explicit masses for the proposed compound Poisson limit.",
+      "hypotheses": "Arbitrary strictly increasing natural variable counts, integer widths between two and N, nonnegative slot counts, and convergence of a_N and the mean to positive finite limits match the original regime.",
+      "reviewer": "site-review-EC3JGeod4V9QkxnTVkPLCMZLuq1wFrGjXZNZA5_5W0M",
+      "scope": "The target determines the unconditioned solution-count law asked for in §6.2. The geometry of maximal components, their joint counts, and finite-size rates are separate questions.",
+      "source_statement": "Liu and Zhao v1, p. 14 §6.2 opening sentence asks for the law of X at a positive finite boundary. The fixed dossier identifies the candidate law at lines 18–30 and derives it at lines 247–257."
+    },
+    "dependencies": "The target imports Mathlib and uses its finite counting, real exponential, factorial, and filter limit definitions. The source correspondence uses §2.1 and §6.2 together with the fixed dossier’s compound Poisson representation.",
+    "domains": "The sample spaces for variables, assignments, slots, and solution counts are finite or natural-valued as appropriate. The two limiting parameters and the mass values are real.",
+    "nonvacuity": "For every a, λ > 0, the eventual sequence N = floor(a 2^k) with increasing widths k and the rounded logarithmic slot count of §2.1 gives the required limits, as recorded at dossier line 32.",
+    "preparer": "site-publication-5078b7d3ed672ea312138a72d722e7b220450d2e",
+    "reviewer": "site-review-EC3JGeod4V9QkxnTVkPLCMZLuq1wFrGjXZNZA5_5W0M",
+    "source_sha256": "835ca23c8427efabc97635a0fe26aa081319af714c5a274415afbc774dba3f47",
+    "target_digest": "f982cc0f98bb5183d316ea21534e151acb6a3184e404c3a427ac2c82addb434f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jun Liu",
+      "Chunyan Zhao"
+    ],
+    "locator": "§6.2, The boundary distribution, opening sentence, printed p. 14 (PDF p. 14).",
+    "path": "README.md",
+    "prior_credit": "Liu and Zhao posed the distribution question in §6.2. Their Theorem 2.3 gives the finite-boundary second factorial moment, variance, and the planted local cube result. The TrureTuring dossier supplies a written proof of the compound Poisson limit via the joint law of maximal coordinate-cube counts.",
+    "revision": "5078b7d3ed672ea312138a72d722e7b220450d2e",
+    "sha256": "835ca23c8427efabc97635a0fe26aa081319af714c5a274415afbc774dba3f47"
+  },
+  "source_digest": "835ca23c8427efabc97635a0fe26aa081319af714c5a274415afbc774dba3f47",
+  "sources": {
+    "README.md": {
+      "sha256": "835ca23c8427efabc97635a0fe26aa081319af714c5a274415afbc774dba3f47"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators Topology\n\n/-- A support together with its unique falsifying bit pattern. -/\nabbrev LiuZhaoBoundary.Clause (n k : ℕ) :=\n  Σ support : {s : Finset (Fin n) // s.card = k}, (↥(support.val) → Bool)\n\n/-- The clauses occupy labeled slots, so repeated clauses are allowed. -/\nabbrev LiuZhaoBoundary.Formula (n k m : ℕ) :=\n  Fin m → LiuZhaoBoundary.Clause n k\n\ndef LiuZhaoBoundary.satisfies {n k : ℕ} (assignment : Fin n → Bool)\n    (clause : LiuZhaoBoundary.Clause n k) : Prop :=\n  ∃ i : ↥(clause.1.val), assignment i.val ≠ clause.2 i\n\nnoncomputable def LiuZhaoBoundary.solutionCount {n k m : ℕ}\n    (formula : LiuZhaoBoundary.Formula n k m) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun assignment : Fin n → Bool =>\n    ∀ slot : Fin m, LiuZhaoBoundary.satisfies assignment (formula slot))).card\n\n/-- The uniform law on formulas makes each slot an independent uniform clause.\nEach support has the same number of bit patterns. -/\nnoncomputable def LiuZhaoBoundary.countMass (n k m x : ℕ) : ℝ := by\n  classical\n  exact ((Finset.univ.filter (fun formula : LiuZhaoBoundary.Formula n k m =>\n    LiuZhaoBoundary.solutionCount formula = x)).card : ℝ) /\n      (Fintype.card (LiuZhaoBoundary.Formula n k m) : ℝ)\n\nnoncomputable def LiuZhaoBoundary.failureProb (k : ℕ) : ℝ :=\n  1 / (2 : ℝ) ^ k\n\nnoncomputable def LiuZhaoBoundary.poissonMass (rate : ℝ) (j : ℕ) : ℝ :=\n  Real.exp (-rate) * rate ^ j / (Nat.factorial j : ℝ)\n\n/-- A total of x can use at most x summands, and each Poisson mark is at most x. -/\nnoncomputable def LiuZhaoBoundary.limitMass (a lam : ℝ) (x : ℕ) : ℝ :=\n  ∑ l ∈ Finset.range (x + 1),\n    LiuZhaoBoundary.poissonMass (lam * Real.exp (-(a / 2))) l *\n      (∑ marks : Fin l → Fin (x + 1),\n        if (∑ i : Fin l, (2 : ℕ) ^ (marks i).val) = x then\n          ∏ i : Fin l, LiuZhaoBoundary.poissonMass (a / 2) (marks i).val\n        else 0)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N K M : ℕ → ℕ) (a lam : ℝ),\n    StrictMono N →\n    (∀ j : ℕ, 2 ≤ K j ∧ K j ≤ N j) →\n    0 < a → 0 < lam →\n    Tendsto (fun j : ℕ => (N j : ℝ) * LiuZhaoBoundary.failureProb (K j))\n      atTop (𝓝 a) →\n    Tendsto (fun j : ℕ =>\n      (2 : ℝ) ^ (N j) * (1 - LiuZhaoBoundary.failureProb (K j)) ^ (M j))\n      atTop (𝓝 lam) →\n    ∀ x : ℕ,\n      Tendsto (fun j : ℕ => LiuZhaoBoundary.countMass (N j) (K j) (M j) x)\n        atTop (𝓝 (LiuZhaoBoundary.limitMass a lam x))\n",
+    "state": "preparing",
+    "target_digest": "f982cc0f98bb5183d316ea21534e151acb6a3184e404c3a427ac2c82addb434f"
+  },
+  "target_id": "proposition"
+}
