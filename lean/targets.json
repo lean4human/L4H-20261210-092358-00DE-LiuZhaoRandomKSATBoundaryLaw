@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092358-00DE-LiuZhaoRandomKSATBoundaryLaw",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that the unconditional solution count $X_j$ converges in law to\n$$Y=\\sum_{i=1}^{L}2^{J_i},\\qquad L\\sim\\operatorname{Pois}(\\lambda e^{-a/2}),$$\nwhere the $J_i$ are independent $\\operatorname{Pois}(a/2)$ variables and are independent of $L$. The empty sum is zero. In particular, prove $\\Pr(X_j=x)\\to\\Pr(Y=x)$ for every $x\\in\\mathbb N$.",
+          "title": "Liu–Zhao’s finite-boundary law for the random K-SAT solution count",
+          "value": "The limiting law gives exact asymptotic probabilities of unsatisfiability and unique satisfiability for every finite $a,\\lambda>0$, including $\\lambda\\ge1$."
+        },
+        "zh": {
+          "statement": "证明无条件解数 $X_j$ 依分布收敛到\n$$Y=\\sum_{i=1}^{L}2^{J_i},\\qquad L\\sim\\operatorname{Pois}(\\lambda e^{-a/2}),$$\n其中各 $J_i$ 相互独立，均服从 $\\operatorname{Pois}(a/2)$，并且与 $L$ 独立。空和取零。具体而言，证明对每个 $x\\in\\mathbb N$ 都有 $\\Pr(X_j=x)\\to\\Pr(Y=x)$。",
+          "title": "Liu–Zhao 随机 K-SAT 解数的有限边界极限律",
+          "value": "这一极限律给出了不可满足与唯一可满足的精确渐近概率，适用于任意有限的 $a,\\lambda>0$，包括 $\\lambda\\ge1$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jun Liu",
+          "Chunyan Zhao"
+        ],
+        "locator": "§6.2, The boundary distribution, opening sentence, printed p. 14 (PDF p. 14).",
+        "path": "README.md",
+        "prior_credit": "Liu and Zhao posed the distribution question in §6.2. Their Theorem 2.3 gives the finite-boundary second factorial moment, variance, and the planted local cube result. The TrureTuring dossier supplies a written proof of the compound Poisson limit via the joint law of maximal coordinate-cube counts.",
+        "revision": "5078b7d3ed672ea312138a72d722e7b220450d2e",
+        "sha256": "835ca23c8427efabc97635a0fe26aa081319af714c5a274415afbc774dba3f47"
+      },
+      "state": "preparing",
+      "target_digest": "f982cc0f98bb5183d316ea21534e151acb6a3184e404c3a427ac2c82addb434f"
+    }
+  }
 }
